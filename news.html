@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="files/favicon.png">
+  
+  <!-- SEO / Metadata -->
+  <title>News - Eric Bardon</title>
+  <meta name="description" content="News and articles about Eric Bardon and his writings">
+  <meta name="author" content="Eric Bardon">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Override content-area max-width for this page to allow wider layout */
+    .content-area {
+      max-width: 1100px !important;
+    }
+
+    .news-sections-row {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    .news-section-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .news-section-divider {
+      width: 1px;
+      background-color: #e0e0e0;
+      align-self: stretch;
+      flex-shrink: 0;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .news-card {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e0e0e0;
+      text-decoration: none;
+      display: block;
+      background: #f8f8f8;
+    }
+
+    .news-card-image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .news-card-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .news-card-image-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      transition: background 0.3s ease;
+    }
+
+    .news-card:hover .news-card-image-wrap::after {
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .news-card:hover .news-card-image-wrap img {
+      transform: scale(1.03);
+    }
+
+    .news-card-body {
+      padding: 10px 12px;
+    }
+
+    .news-card-title {
+      font-size: 0.88em;
+      font-weight: 700;
+      color: #323232;
+      line-height: 1.4;
+      transition: color 0.2s ease;
+    }
+
+    .news-card:hover .news-card-title {
+      color: #4c699d;
+    }
+
+    .news-col-title {
+      font-size: 1.25em;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .news-subcol-title {
+      font-size: 1.05em;
+      display: block;
+      margin-bottom: 14px;
+      color: #555;
+    }
+
+    .news-hs-title {
+      margin-top: 44px;
+    }
+
+    /* Featured news cards */
+    .news-feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .news-feature {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 18px;
+      background: #f8f8f8;
+      border: 1px solid #e0e0e0;
+      border-left: 3px solid #4c699d;
+      border-radius: 8px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .news-feature:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .news-feature-image-wrap {
+      flex: 0 0 200px;
+      aspect-ratio: 3 / 2;
+      border-radius: 6px;
+      overflow: hidden;
+      display: block;
+    }
+
+    .news-feature-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .news-feature-image-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    .news-feature-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .news-feature-title {
+      font-size: 1.05em;
+      font-weight: 700;
+      color: #323232;
+      text-decoration: none;
+      line-height: 1.35;
+      transition: color 0.2s ease;
+    }
+
+    .news-feature-title:hover {
+      color: #4c699d;
+    }
+
+    .news-feature-desc {
+      font-size: 0.9em;
+      color: #555;
+      line-height: 1.45;
+    }
+
+    .news-feature-link {
+      font-size: 0.85em;
+      color: #4c699d;
+      text-decoration: underline;
+      align-self: flex-start;
+    }
+
+    @media screen and (max-width: 900px) {
+      .news-sections-row {
+        flex-direction: column;
+      }
+      .news-section-divider {
+        width: 100%;
+        height: 1px;
+        align-self: auto;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+      .news-feature {
+        flex-direction: column;
+      }
+      .news-feature-image-wrap {
+        flex: none;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <div class="flex-container">
+      
+      <div id="header"></div>
+      <script>
+        fetch('header.html')
+          .then(r => r.text())
+          .then(t => {
+            document.getElementById('header').innerHTML = t;
+            // Set email via JS so Cloudflare cannot obfuscate it
+            const el = document.getElementById('header-email');
+            if (el) {
+              const email = 'ericbardon' + '@' + 'college.harvard.edu';
+              el.href = 'mailto:' + email;
+              el.textContent = email;
+            }
+          });
+      </script>
+
+      <div class="content-area">
+
+        <!-- News -->
+        <span class="news-col-title section-title">News</span>
+        <div class="news-feature-list">
+
+          <div class="news-feature">
+            <a href="https://hms.harvard.edu/news/catalog-mitochondria-across-tree-life-unearths-new-roles-cells-powerhouse" target="_blank" class="news-feature-image-wrap">
+              <img src="https://hms.harvard.edu/sites/default/files/styles/hms_hero_featured/public/2026-10/848%20Giardia%20lamblia%20parasites.jpg?itok=aSZWMbeA" alt="Giardia lamblia parasites">
+            </a>
+            <div class="news-feature-body">
+              <a href="https://hms.harvard.edu/news/catalog-mitochondria-across-tree-life-unearths-new-roles-cells-powerhouse" target="_blank" class="news-feature-title">Catalog of Mitochondria Across Tree of Life Unearths New Roles for the Cell's Powerhouse</a>
+              <span class="news-feature-desc">A Harvard Medical School and Broad Institute–led consortium built the most comprehensive catalog of mitochondrial proteins to date across six organisms, revealing new mitochondrial functions and potential drug targets for tropical diseases.</span>
+              <a href="https://hms.harvard.edu/news/catalog-mitochondria-across-tree-life-unearths-new-roles-cells-powerhouse" target="_blank" class="news-feature-link">Read full article</a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- High School -->
+        <span class="news-col-title section-title news-hs-title">High School</span>
+        <div class="news-sections-row">
+
+          <!-- Left: Articles I Wrote -->
+          <div class="news-section-col">
+            <span class="news-subcol-title">Articles I Wrote</span>
+            <div class="news-grid">
+
+              <a href="https://thecypressonline.com/52703/opinions/what-does-student-freedom-mean/" target="_blank" class="news-card">
+                <div class="news-card-image-wrap">
+                  <img src="https://i0.wp.com/thecypressonline.com/wp-content/uploads/2024/02/Screenshot-2024-02-06-at-12.50.56-PM-e1707262206726.png?fit=1200%2C645&ssl=1" alt="What Does Student Freedom Mean?">
+                </div>
+                <div class="news-card-body">
+                  <span class="news-card-title">What Does Student Freedom Mean?</span>
+                </div>
+              </a>
+
+              <a href="https://thecypressonline.com/57023/opinions/anthony-meyer-sign-the-equitable-grading-bill/" target="_blank" class="news-card">
+                <div class="news-card-image-wrap">
+                  <img src="https://i0.wp.com/thecypressonline.com/wp-content/uploads/2025/03/best_.jpeg?fit=1200%2C800&ssl=1" alt="Anthony Meyer: Sign the Equitable Grading Bill">
+                </div>
+                <div class="news-card-body">
+                  <span class="news-card-title">Anthony Meyer: Sign the Equitable Grading Bill</span>
+                </div>
+              </a>
+
+              <a href="https://thecypressonline.com/57684/opinions/we-have-to-save-x-block/" target="_blank" class="news-card">
+                <div class="news-card-image-wrap">
+                  <img src="https://i0.wp.com/thecypressonline.com/wp-content/uploads/2025/05/Screenshot-2025-05-25-at-10.10.51%E2%80%AFPM.png?fit=856%2C482&ssl=1" alt="We Have to Save X Block">
+                </div>
+                <div class="news-card-body">
+                  <span class="news-card-title">We Have to Save X Block</span>
+                </div>
+              </a>
+
+              <a href="https://thecypressonline.com/58708/opinions/council-communique-agency-in-your-education/" target="_blank" class="news-card">
+                <div class="news-card-image-wrap">
+                  <img src="https://i0.wp.com/thecypressonline.com/wp-content/uploads/2025/10/Council-Communique-Graphic.jpg?fit=1200%2C900&ssl=1" alt="Council Communiqué: Agency in Your Education">
+                </div>
+                <div class="news-card-body">
+                  <span class="news-card-title">Council Communiqué: Agency in Your Education</span>
+                </div>
+              </a>
+
+              <a href="https://thecypressonline.com/60262/opinions/council-communique-teachers-need-to-hear-students-out/" target="_blank" class="news-card">
+                <div class="news-card-image-wrap">
+                  <img src="https://i0.wp.com/thecypressonline.com/wp-content/uploads/2026/02/Screenshot-2026-02-11-at-4.57.00-PM.png?fit=1200%2C909&ssl=1" alt="Council Communiqué: teachers need to hear students out">
+                </div>
+                <div class="news-card-body">
+                  <span class="news-card-title">Council Communiqué: teachers need to hear students out</span>
+                </div>
+              </a>
+
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="news-section-divider"></div>
+
+          <!-- Right: Articles Written About Me -->
+          <div class="news-section-col">
+            <span class="news-subcol-title">Articles Written About Me</span>
+            <div class="news-grid">
+
+              <a href="https://thecypressonline.com/52883/news/legislature-passes-bill-targeting-racist-incidents/" target="_blank" class="news-card">
+                <div class="news-card-image-wrap">
+                  <img src="https://i0.wp.com/thecypressonline.com/wp-content/uploads/2024/02/IMG_6559.jpeg?fit=1200%2C908&ssl=1" alt="Legislature Passes Bill Targeting Racist Incidents">
+                </div>
+                <div class="news-card-body">
+                  <span class="news-card-title">Legislature Passes Bill Targeting Racist Incidents</span>
+                </div>
+              </a>
+
+              <a href="https://thecypressonline.com/53404/coverage/equitable-grading-bill-sparks-conversation/" target="_blank" class="news-card">
+                <div class="news-card-image-wrap">
+                  <img src="https://i0.wp.com/thecypressonline.com/wp-content/uploads/2024/04/use1.jpeg?fit=1200%2C800&ssl=1" alt="Equitable Grading Bill Sparks Conversation">
+                </div>
+                <div class="news-card-body">
+                  <span class="news-card-title">Equitable Grading Bill Sparks Conversation</span>
+                </div>
+              </a>
+
+              <a href="https://thecypressonline.com/57217/news/equitable-grading-bill-passes-despite-controversies/" target="_blank" class="news-card">
+                <div class="news-card-image-wrap">
+                  <img src="https://i0.wp.com/thecypressonline.com/wp-content/uploads/2025/04/IMG_5244.jpg?fit=1200%2C900&ssl=1" alt="Equitable Grading Bill Passes Despite Controversies">
+                </div>
+                <div class="news-card-body">
+                  <span class="news-card-title">Equitable Grading Bill Passes Despite Controversies</span>
+                </div>
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+
+        <div class="spacing-div"></div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+    <script>
+      fetch('footer.html')
+        .then(r => r.text())
+        .then(t => { document.getElementById('footer').innerHTML = t; });
+    </script>
+  </div>
+</body>
+</html>

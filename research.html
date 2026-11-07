@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://ericbardon.com/files/favicon.png">
+  
+  <!-- SEO / Metadata -->
+  <title>Research - Eric Bardon</title>
+  <meta name="description" content="Research publications by Eric Bardon">
+  <meta name="author" content="Eric Bardon">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <div class="main-container">
+    <div class="flex-container">
+      
+      <!-- Header will be loaded dynamically from header.html -->
+      <div id="header"></div>
+      <script>
+        fetch('header.html')
+          .then(r => r.text())
+          .then(t => {
+            document.getElementById('header').innerHTML = t;
+            // Set email via JS so Cloudflare cannot obfuscate it
+            const el = document.getElementById('header-email');
+            if (el) {
+              const email = 'ericbardon' + '@' + 'college.harvard.edu';
+              el.href = 'mailto:' + email;
+              el.textContent = email;
+            }
+          });
+      </script>
+
+      <div class="content-area">
+        <span class="section-title">Research</span> <br> <br> 
+
+        <!-- Research Entry 1 -->
+        <details class="research-dropdown">
+          <summary class="research-summary">
+            <div class="research-header">
+              <div class="research-heading">
+                <span class="research-title">Mootha Lab – Mitochondrial Proteomes & Pathway Mapping</span>
+                <span class="research-subtitle">Massachusetts General Hospital & Broad Institute of MIT and Harvard</span>
+                <span class="research-subtitle">Principal Investigator: Vamsi Mootha</span>
+              </div>
+              <span class="research-date">June 2024 - October 2026</span>
+            </div>
+          </summary>
+          <div class="research-content">
+            <p>My work supported the Mitochondrial Tree of Life (MitoTOL) project, which mapped the mitochondrial proteomes of six eukaryotes. The project's aims were to identify drug targets, characterize new proteins, and infer the proteome of the last eukaryotic common ancestor (LECA).</p>
+
+            <p>I used CLIME, a phylogenetic profiling method, to group phylogenetically resolved orthogroups (PhROGs) into evolutionarily conserved modules (ECMs). I then built a statistical method in R that maps curated human mitochondrial pathways (MitoPathways) onto these modules. I tested it against known human pathways and chose F-score (the balance of precision and recall) as the assignment metric. The method correctly assigned well-studied pathways, such as iron-sulfur cluster biogenesis and the TCA cycle, across all six species.</p>
+
+            <p>Together, CLIME and this method let us predict what proteins do even when they have no human ortholog: if a protein clusters in a module tied to a known pathway, it likely belongs to that pathway. I packaged the code so others can use different pathway datasets or run CLIME on new proteomes. I contributed through the final analyses, and the work was published in <em>Cell</em> (2026).</p>
+          </div>
+        </details>
+
+        <!-- Publication from this research -->
+        <div class="research-publication">
+          <a href="files/Comparative-analysis-of-mitochondrial-proteomes-across-the-tree-of-_2026_Cel.pdf" target="_blank" class="paper-title">Comparative analysis of mitochondrial proteomes across the tree of life</a> <br>
+          <span class="paper-authors">Michael Z. Chen, Jonathan A. Stefely, Eric G. Bardon, MitoCarta Tree of Life Consortium, Sarah E. Calvo, and Vamsi K. Mootha</span> <br>
+          <span class="paper-journal">Cell (2026)</span>
+          <span class="separator">|</span>
+          <a href="files/Comparative-analysis-of-mitochondrial-proteomes-across-the-tree-of-_2026_Cel.pdf" target="_blank" class="paper-link">PDF</a>
+          <span class="separator">|</span>
+          <a href="https://hms.harvard.edu/news/catalog-mitochondria-across-tree-life-unearths-new-roles-cells-powerhouse" target="_blank" class="paper-link">Harvard Medical School News coverage</a>
+        </div>
+
+        <!-- Template for adding more research entries:
+        
+        <details class="research-dropdown">
+          <summary class="research-summary">
+            <div class="research-header">
+              <div class="research-heading">
+                <span class="research-title">Lab Name – Project Title</span>
+                <span class="research-subtitle">Institution</span>
+                <span class="research-subtitle">Principal Investigator: Name</span>
+              </div>
+              <span class="research-date">Date Range</span>
+            </div>
+          </summary>
+          <div class="research-content">
+            <p>Your research description here...</p>
+          </div>
+        </details>
+        
+        -->
+
+      </div>
+    </div>
+
+    <div id="footer"></div>
+    <script>
+      fetch('footer.html')
+        .then(r => r.text())
+        .then(t => { document.getElementById('footer').innerHTML = t; });
+    </script>
+  </div>
+
+  <script>
+    // Smooth dropdown animation
+    document.querySelectorAll('.research-dropdown').forEach(details => {
+      const summary = details.querySelector('.research-summary');
+      const content = details.querySelector('.research-content');
+      
+      summary.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        if (details.open) {
+          // Closing animation
+          const animation = content.animate(
+            [
+              { opacity: 1, maxHeight: content.scrollHeight + 'px' },
+              { opacity: 0, maxHeight: '0px' }
+            ],
+            { duration: 300, easing: 'ease-out' }
+          );
+          
+          animation.onfinish = () => {
+            details.open = false;
+          };
+        } else {
+          // Opening animation
+          details.open = true;
+          const animation = content.animate(
+            [
+              { opacity: 0, maxHeight: '0px' },
+              { opacity: 1, maxHeight: content.scrollHeight + 'px' }
+            ],
+            { duration: 300, easing: 'ease-out' }
+          );
+        }
+      });
+    });
+  </script>
+</body>
+</html>

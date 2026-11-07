@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="files/favicon.png">
+  
+  <!-- SEO / Metadata -->
+  <title>Resume - Eric Bardon</title>
+  <meta name="description" content="Resume of Eric Bardon">
+  <meta name="author" content="Eric Bardon">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Make the page fill the full viewport height */
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    .main-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      max-width: none;
+      padding: 0;
+    }
+
+    /* Override flex-container to be a row filling remaining height */
+    .flex-container {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: row;
+    }
+
+    /* Sidebar header: fixed width, scrollable */
+    #header {
+      flex-shrink: 0;
+      overflow-y: auto;
+    }
+
+    /* Content area fills the rest, arranged as a column */
+    .content-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 30px 20px 30px;
+      box-sizing: border-box;
+      min-width: 0;
+      max-width: none;
+      overflow: hidden;
+    }
+
+    /* Top bar: title + button */
+    .cv-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .cv-download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: #4c699d;
+      color: white;
+      padding: 9px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.92em;
+      font-family: 'Karla', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 2px 8px rgba(76, 105, 157, 0.18);
+    }
+
+    .cv-download-btn:hover {
+      background-color: #3d5580;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(76, 105, 157, 0.26);
+    }
+
+    .cv-download-btn svg {
+      flex-shrink: 0;
+    }
+
+    /* The iframe wrapper fills the remaining height */
+    .cv-viewer {
+      flex: 1;
+      min-height: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+      border: 1px solid #e0e0e0;
+    }
+
+    .cv-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Compact footer: this page is a fixed-height, non-scrolling layout */
+    .site-footer {
+      margin: 0;
+      padding: 10px 0;
+      flex-shrink: 0;
+    }
+
+    /* Mobile */
+    @media screen and (max-width: 768px) {
+      .main-container {
+        position: relative;
+        height: 100dvh;
+      }
+
+      .flex-container {
+        flex-direction: column;
+      }
+
+      .content-area {
+        padding: 16px;
+        height: calc(100dvh - 320px);
+      }
+
+      .cv-viewer {
+        border-radius: 8px;
+      }
+
+      .cv-header {
+        margin-bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <div class="flex-container">
+      
+      <div id="header"></div>
+      <script>
+        fetch('header.html')
+        .then(r => r.text())
+        .then(t => {
+          document.getElementById('header').innerHTML = t;
+          const el = document.getElementById('header-email');
+          if (el) {
+            const email = 'ericbardon' + '@' + 'college.harvard.edu';
+            el.href = 'mailto:' + email;
+            el.textContent = email;
+          }
+        });
+      </script>
+
+      <div class="content-area">
+        <div class="cv-header">
+          <span class="section-title">Resume</span>
+          <a href="https://docs.google.com/document/d/1n39_JcxK1FTfTSn8KRZCxrROtBGWVHS7YLL2z09Vu64/edit?usp=sharing" target="_blank" class="cv-download-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            View in New Tab
+          </a>
+        </div>
+        
+        <div class="cv-viewer">
+          <iframe 
+          src="https://docs.google.com/document/d/1n39_JcxK1FTfTSn8KRZCxrROtBGWVHS7YLL2z09Vu64/preview" 
+          class="cv-iframe" 
+          title="Eric Bardon Resume"
+          ></iframe>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="footer"></div>
+    <script>
+      fetch('footer.html')
+        .then(r => r.text())
+        .then(t => { document.getElementById('footer').innerHTML = t; });
+    </script>
+  </div>
+</body>
+</html>

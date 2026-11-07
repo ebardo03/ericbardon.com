@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="files/favicon.png">
+
+  <!-- SEO / Metadata -->
+  <title>Tutoring - Eric Bardon</title>
+  <meta name="description" content="Tutoring services by Eric Bardon – SAT/ACT, Math, and Science.">
+  <meta name="author" content="Eric Bardon">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .tutoring-intro {
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .credential-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 24px 0 36px 0;
+    }
+
+    .credential-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      background-color: #f8f8f8;
+    }
+
+    .credential-value {
+      font-size: 1.6em;
+      font-weight: 700;
+      color: #4c699d;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .credential-label {
+      font-size: 0.85em;
+      color: #5b5b5b;
+    }
+
+    .subject-list {
+      margin: 24px 0 36px 0;
+    }
+
+    .subject-item {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin-bottom: 12px;
+      background-color: #f8f8f8;
+    }
+
+    .subject-name {
+      font-size: 1.05em;
+      font-weight: 700;
+      color: #323232;
+    }
+
+    .subject-detail {
+      font-size: 0.9em;
+      color: #5b5b5b;
+      margin-top: 4px;
+    }
+
+    .coursework-list {
+      margin: 16px 0 36px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .coursework-tag {
+      background-color: #eef1f7;
+      color: #4c699d;
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 0.88em;
+    }
+
+    .contact-block {
+      margin-top: 8px;
+      padding: 28px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      background-color: #f8f8f8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contact-text {
+      font-size: 1em;
+      color: #323232;
+      line-height: 1.6;
+    }
+
+    .contact-btn {
+      background-color: #4c699d;
+      color: white;
+      padding: 12px 26px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.95em;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .contact-btn:hover {
+      background-color: #3d5580;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #e0e0e0;
+      margin: 32px 0;
+    }
+
+    @media screen and (max-width: 768px) {
+      .credential-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .contact-block {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <div class="flex-container">
+
+      <div id="header"></div>
+      <script>
+        fetch('header.html')
+          .then(r => r.text())
+          .then(t => {
+            document.getElementById('header').innerHTML = t;
+            // Set email via JS so Cloudflare cannot obfuscate it
+            const el = document.getElementById('header-email');
+            if (el) {
+              const email = 'ericbardon' + '@' + 'college.harvard.edu';
+              el.href = 'mailto:' + email;
+              el.textContent = email;
+            }
+          });
+      </script>
+
+      <div class="content-area">
+        <span class="section-title">Tutoring</span> <br><br>
+
+        <div class="tutoring-intro">
+          I offer one-on-one tutoring in math, science, and standardized test prep for middle and high school students. Sessions are tailored to each student's goals, whether that means building foundational skills, tackling challenging coursework, or preparing for the SAT/ACT.
+        </div>
+
+        <hr class="divider">
+
+        <span class="section-title">Credentials</span><br><br>
+
+        <div class="credential-grid">
+          <div class="credential-card">
+            <span class="credential-value">36</span>
+            <span class="credential-label">ACT (perfect score)</span>
+          </div>
+          <div class="credential-card">
+            <span class="credential-value">4.0</span>
+            <span class="credential-label">GPA (unweighted)</span>
+          </div>
+          <div class="credential-card">
+            <span class="credential-value">5×</span>
+            <span class="credential-label">AP 5s earned</span>
+          </div>
+        </div>
+
+        <span style="font-size:0.92em; color:#5b5b5b;">AP scores of 5 in: Physics C Mechanics, Physics C Electricity & Magnetism, Calculus BC, Computer Science A, and US History.</span>
+
+        <div style="margin-top: 20px; padding: 16px 20px; border-left: 3px solid #A51C30; background-color: #fdf8f8; border-radius: 0 8px 8px 0; font-size: 0.92em; color: #5b5b5b; line-height: 1.6;">
+          Admitted to Harvard, Yale, Caltech, and Columbia — happy to share what worked (and what didn't) in the application process.
+        </div>
+
+        <hr class="divider">
+
+        <span class="section-title">Relevant Coursework</span><br><br>
+
+        <div class="coursework-list">
+          <span class="coursework-tag">Linear Algebra</span>
+          <span class="coursework-tag">AP Chemistry</span>
+          <span class="coursework-tag">AP Biology</span>
+          <span class="coursework-tag">AP Calculus BC</span>
+          <span class="coursework-tag">Physics C: Mechanics</span>
+          <span class="coursework-tag">Physics C: E&M</span>
+          <span class="coursework-tag">AP Computer Science A</span>
+        </div>
+
+        <hr class="divider">
+
+        <span class="section-title">Subjects</span><br><br>
+
+        <div class="subject-list">
+          <div class="subject-item">
+            <div class="subject-name">SAT / ACT Prep</div>
+            <div class="subject-detail">Personalized strategies for math, reading, and science sections. Emphasis on building speed, accuracy, and test-taking confidence.</div>
+          </div>
+          <div class="subject-item">
+            <div class="subject-name">Math</div>
+            <div class="subject-detail">Algebra, geometry, precalculus, calculus (AB & BC). Comfortable with both standard and advanced curricula.</div>
+          </div>
+          <div class="subject-item">
+            <div class="subject-name">Science</div>
+            <div class="subject-detail">Biology, chemistry, and physics (including AP and calculus-based Physics C). Strong focus on conceptual understanding alongside problem-solving.</div>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <span class="section-title">Get in Touch</span><br><br>
+
+        <div class="contact-block">
+          <div class="contact-text">
+            Interested in scheduling a session or have questions? Reach out via email and I'll get back to you promptly!
+          </div>
+          <!-- Email filled in by the script below (split to avoid Cloudflare obfuscation) -->
+          <a id="contact-email-btn" href="#" class="contact-btn">Email Me</a>
+        </div>
+
+        <div class="spacing-div"></div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+    <script>
+      fetch('footer.html')
+        .then(r => r.text())
+        .then(t => { document.getElementById('footer').innerHTML = t; });
+
+      const contactBtn = document.getElementById('contact-email-btn');
+      if (contactBtn) {
+        contactBtn.href = 'mailto:' + 'ericbardon' + '@' + 'college.harvard.edu';
+      }
+    </script>
+  </div>
+</body>
+</html>

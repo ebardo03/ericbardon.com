@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="files/favicon.png">
+  <!-- SEO / Metadata -->
+  <title>Eric Bardon</title>
+  <meta name="description" content="Eric Bardon is a college student.">
+  <meta name="keywords" content="Eric Bardon, Brookline, Brookline High School, BHS, Harvard, Harvard College, Harvard University">
+  <meta name="author" content="Eric Bardon">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="main-container">
+      <div class="flex-container">
+
+        <div id="header"></div>
+        <script>
+          fetch('header.html')
+          .then(r => r.text())
+          .then(t => {
+            document.getElementById('header').innerHTML = t;
+            // Set email via JS so Cloudflare cannot obfuscate it
+            const el = document.getElementById('header-email');
+            if (el) {
+              const email = 'ericbardon' + '@' + 'college.harvard.edu';
+              el.href = 'mailto:' + email;
+              el.textContent = email;
+            }
+          });
+        </script>
+
+        <div class="content-area">
+          <!-- Column 2 (full remaining width) -->
+          <span class="section-title">About Me</span> <br> <br> 
+          Eric Bardon is a freshman at <a href="https://www.harvard.edu/" target="_blank" class="link-primary">Harvard University</a> planning to study physics with a secondary in government.<br><br>
+
+          He worked as a research intern at the <a href="https://mootha.med.harvard.edu/" target="_blank" class="link-primary">Mootha Lab</a> at the Broad Institute and Massachusetts General Hospital, conducting computational research on mitochondrial proteomes. Eric is a co-author on a paper accepted to <a href="https://www.cell.com" target="_blank" class="link-primary"><em>Cell</em></a>.<br><br>
+
+          He served as Vice President and Fundraising Board Member of <a href="https://www.languagevirtual.org/" target="_blank" class="link-primary">Language Virtual</a>, a student-run nonprofit that provides English lessons to students internationally.<br><br>
+
+          Previously, he worked as a campaign fellow for Congressman Jake Auchincloss, where he wrote policy briefs and engaged with voters.<br><br>
+
+          At Brookline High School, Eric chaired the School Legislature and Student Council, where he worked on student policy and oversaw club funding distribution. He also ran on the varsity cross country and track teams. His interests include biotechnology research, physics, public policy, and athletics.
+          <div class="spacing-div"></div>
+        </div>
+      </div>
+
+      <div id="footer"></div>
+      <script>
+        fetch('footer.html')
+          .then(r => r.text())
+          .then(t => { document.getElementById('footer').innerHTML = t; });
+      </script>
+    </div>
+  </body>
+  </html>

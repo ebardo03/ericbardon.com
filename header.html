@@ -1,0 +1,92 @@
+<style>
+  .header-social-icon {
+    transition: filter 0.2s ease;
+    filter: brightness(0);
+  }
+  .header-social-link:hover .header-social-icon {
+    /* LinkedIn blue #0077B5 */
+    filter: brightness(0) saturate(100%) invert(27%) sepia(96%) saturate(1038%) hue-rotate(181deg) brightness(92%) contrast(101%);
+  }
+  .header-social-icon-scholar {
+    width: 25px;
+    height: 25px;
+    vertical-align: middle;
+    transition: filter 0.2s ease;
+    filter: brightness(0);
+  }
+  .header-social-link:hover .header-social-icon-scholar {
+    /* Google Scholar blue #4285F4 */
+    filter: brightness(0) saturate(100%) invert(40%) sepia(98%) saturate(1500%) hue-rotate(210deg) brightness(103%) contrast(96%);
+  }
+  .header-social-icon-orcid {
+    transition: filter 0.2s ease;
+    filter: brightness(0);
+  }
+  .header-social-link:hover .header-social-icon-orcid {
+    /* ORCID green #A6CE39 */
+    filter: brightness(0) saturate(100%) invert(73%) sepia(55%) saturate(450%) hue-rotate(33deg) brightness(103%) contrast(92%);
+  }
+  .harvard-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    font-size: 0.8em;
+    color: #A51C30;
+    font-family: 'Karla', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .harvard-badge:hover {
+    opacity: 0.8;
+  }
+  .harvard-shield {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+  }
+</style>
+
+<header> 
+  <div class="header-container">
+    <!-- Column 1 (1/4 width) -->
+    <img src="files/rec_suit.jpg" alt="Sample Image" class="header-image">
+    <div class="header-text-container">
+      <a href="index.html" class="header-name">Eric Bardon</a>
+      <br>
+      <a href="https://www.harvard.edu/" target="_blank" class="harvard-badge">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Harvard_University_coat_of_arms.svg/3840px-Harvard_University_coat_of_arms.svg.png" alt="Harvard" class="harvard-shield">
+        Harvard University '30
+      </a>
+      <br>
+      <!-- Email filled in by fetch callback in each page (split to avoid Cloudflare obfuscation) -->
+      <a id="header-email" href="#" class="header-email"></a>
+
+      <div class="header-social-container">
+        <a href="https://www.linkedin.com/in/eric-bardon/" target="_blank" class="header-social-link">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v4/icons/linkedin.svg" alt="LinkedIn" class="header-social-icon">
+        </a>
+        <a href="https://scholar.google.com/citations?user=7hczOd4AAAAJ&hl=en" target="_blank" class="header-social-link">
+          <img src="https://img.icons8.com/?size=512&id=KHBsYEIMZ6qt&format=png" alt="Google Scholar" class="header-social-icon-scholar">
+        </a>
+        <a href="https://orcid.org/0009-0006-1771-2372" target="_blank" class="header-social-link">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v4/icons/orcid.svg" alt="ORCID" class="header-social-icon-orcid">
+        </a>
+      </div>
+
+      <nav class="header-nav">
+        <div class="header-nav-row">
+          <a href="index.html" class="header-nav-link">Home</a>
+          <span class="header-nav-separator">|</span>
+          <a href="resume.html" class="header-nav-link">Resume</a>
+        </div>
+        <a href="research.html" class="header-nav-link-vertical">Research</a>
+        <!-- <a href="teaching.html" class="header-nav-link-vertical">Teaching</a> -->
+        <a href="news.html" class="header-nav-link-vertical">News</a>
+        <!-- <a href="tutoring.html" class="header-nav-link-vertical">Tutoring</a> -->
+      </nav>
+
+    </div>
+  </div>
+</header>
