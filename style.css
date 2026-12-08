@@ -354,6 +354,21 @@ body {
   padding-left: 5px;
 }
 
+.research-divider {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 0 0 25px 0;
+}
+
+.research-group-title {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.paper-link-pending {
+  color: #999;
+}
+
 /* CV page styles */
 .cv-header {
   display: flex;
