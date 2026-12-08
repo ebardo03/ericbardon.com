@@ -158,6 +158,12 @@ body {
   filter: grayscale(0);
 }
 
+.header-social-icon-github {
+  width: 21px;
+  height: 21px;
+  vertical-align: middle;
+}
+
 .header-social-icon-scholar {
   width: 25px;
   height: 25px;

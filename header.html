@@ -7,6 +7,14 @@
     /* LinkedIn blue #0077B5 */
     filter: brightness(0) saturate(100%) invert(27%) sepia(96%) saturate(1038%) hue-rotate(181deg) brightness(92%) contrast(101%);
   }
+  .header-social-icon-github {
+    transition: filter 0.2s ease, opacity 0.2s ease;
+    filter: brightness(0);
+  }
+  .header-social-link:hover .header-social-icon-github {
+    /* GitHub's brand color is near-black, so fade slightly on hover */
+    opacity: 0.6;
+  }
   .header-social-icon-scholar {
     width: 25px;
     height: 25px;
@@ -67,6 +75,9 @@
       <div class="header-social-container">
         <a href="https://www.linkedin.com/in/eric-bardon/" target="_blank" class="header-social-link">
           <img src="https://cdn.jsdelivr.net/npm/simple-icons@v4/icons/linkedin.svg" alt="LinkedIn" class="header-social-icon">
+        </a>
+        <a href="https://github.com/ebardo03" target="_blank" class="header-social-link">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v4/icons/github.svg" alt="GitHub" class="header-social-icon-github">
         </a>
         <a href="https://scholar.google.com/citations?user=7hczOd4AAAAJ&hl=en" target="_blank" class="header-social-link">
           <img src="https://img.icons8.com/?size=512&id=KHBsYEIMZ6qt&format=png" alt="Google Scholar" class="header-social-icon-scholar">
